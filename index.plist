@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Singleton key: launchd runs exactly ONE instance per Label per
+         session. Must match the filename this gets copied to. -->
+    <key>Label</key>
+    <string>com.asafsh.name-spaces</string>
+
+    <!-- Invoke the compiled binary directly - no /bin/bash wrapper.
+         Least privilege: with a bash wrapper, launchd/BTM/TCC all see
+         and grant background/permission access to "bash", a shared
+         interpreter every other script also launches through. Pointing
+         straight at the binary means any Background Task Management
+         entry, and any Accessibility/Screen Recording grant, attaches
+         to this program specifically. -->
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/shpig/src/personal/tool/name-spaces/name-spaces</string>
+    </array>
+
+    <!-- Load ONLY in the GUI login session, where a menu bar exists. -->
+    <key>LimitLoadToSessionType</key>
+    <string>Aqua</string>
+
+    <!-- Start at login. -->
+    <key>RunAtLoad</key>
+    <true/>
+
+    <!-- Always keep it running: if it ever exits or crashes, relaunch. -->
+    <key>KeepAlive</key>
+    <true/>
+
+    <!-- User-interactive priority so label updates on Space changes
+         stay snappy and aren't throttled like background work. -->
+    <key>ProcessType</key>
+    <string>Interactive</string>
+
+    <!-- Floor on respawn rate so a binary that crashes on launch
+         doesn't spin in a tight relaunch loop. -->
+    <key>ThrottleInterval</key>
+    <integer>10</integer>
+
+    <!-- Give it time to tear down cleanly on stop/restart. -->
+    <key>ExitTimeOut</key>
+    <integer>15</integer>
+
+    <key>StandardOutPath</key>
+    <string>/Users/shpig/Library/Logs/name-spaces.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/shpig/Library/Logs/name-spaces.err.log</string>
+</dict>
+</plist>

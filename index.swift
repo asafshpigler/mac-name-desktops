@@ -17,7 +17,7 @@ let conn = CGSMainConnectionID()
 let desktopNames: [Int: String] = [
     1: "personal",
     2: "---",
-    3: "lmn",
+    3: "lmn"
 ]
 
 struct SpaceInfo {
